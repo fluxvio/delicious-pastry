@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Pastry | Artisan French Pastries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF6E3',
+                        'warm-cream': '#F5E6D3',
+                        caramel: '#C4A77D',
+                        chocolate: '#4A3728',
+                        'rose-gold': '#D4A5A5',
+                        gold: '#B8860B',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #FDF6E3 0%, #F5E6D3 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(74, 55, 40, 0.15);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 14px;
+            color: #4A3728;
+            font-weight: 600;
+        }
+        
+        .watermark::before {
+            content: '🦞';
+            display: block;
+            font-size: 32px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #B8860B, #D4A5A5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-cream text-chocolate">
+    <!-- Watermark -->
+    <div class="watermark">
+        crafted by botchok
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center gap-2">
+                    <span class="text-4xl">🧁</span>
+                    <span class="font-display text-2xl font-bold text-chocolate">Delicious</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-chocolate/70 hover:text-chocolate transition">Home</a>
+                    <a href="#menu" class="text-chocolate/70 hover:text-chocolate transition">Menu</a>
+                    <a href="#about" class="text-chocolate/70 hover:text-chocolate transition">About</a>
+                    <a href="#contact" class="text-chocolate/70 hover:text-chocolate transition">Contact</a>
+                    <a href="#menu" class="bg-chocolate text-white px-6 py-2.5 rounded-full font-medium hover:bg-chocolate/90 transition transform hover:scale-105">
+                        Order Now
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-caramel/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-rose-gold/20 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-block bg-rose-gold text-white px-5 py-2 rounded-full text-sm font-medium mb-6">
+                ✨ Artisan French Pastries
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl font-bold text-chocolate mb-6 leading-tight">
+                Indulge in <span class="gradient-text">Sweet Perfection</span>
+            </h1>
+            <p class="text-xl text-chocolate/70 mb-10 max-w-2xl mx-auto">
+                Handcrafted with love using the finest ingredients. Every bite is a journey to Parisian elegance.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#menu" class="bg-chocolate text-white px-8 py-4 rounded-full font-semibold hover:bg-chocolate/90 transition transform hover:scale-105 shadow-lg">
+                    Explore Menu
+                </a>
+                <a href="#about" class="bg-white text-chocolate border-2 border-chocolate px-8 py-4 rounded-full font-semibold hover:bg-chocolate hover:text-white transition">
+                    Our Story
+                </a>
+            </div>
+            
+            <!-- Floating pastries decoration -->
+            <div class="mt-16 flex justify-center gap-8 text-6xl opacity-60">
+                <span class="floating" style="animation-delay: 0s;">🥐</span>
+                <span class="floating" style="animation-delay: 1s;">🧁</span>
+                <span class="floating" style="animation-delay: 2s;">🍰</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-warm-cream">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">🥐</div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Fresh Daily</h3>
+                    <p class="text-chocolate/60 text-sm">Baked fresh every morning</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">🎂</div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Custom Orders</h3>
+                    <p class="text-chocolate/60 text-sm">Personalized for your occasions</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">🚚</div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Fast Delivery</h3>
+                    <p class="text-chocolate/60 text-sm">Fresh to your doorstep</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">💝</div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Made with Love</h3>
+                    <p class="text-chocolate/60 text-sm">Family recipes since 2010</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold uppercase tracking-widest text-sm">Our Menu</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-chocolate mt-2">Popular Creations</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="card-hover bg-cream rounded-2xl overflow-hidden shadow-md">
+                    <div class="h-64 bg-gradient-to-br from-warm-cream to-cream flex items-center justify-center relative">
+                        <span class="text-8xl">🥐</span>
+                        <span class="absolute top-4 left-4 bg-gold text-white text-xs px-3 py-1 rounded-full font-medium">Bestseller</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-semibold text-chocolate mb-2">Classic Croissant</h3>
+                        <p class="text-chocolate/60 text-sm mb-4">Flaky, buttery layers of French perfection</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-display font-bold text-chocolate">$4.50</span>
+                            <button class="bg-chocolate text-white w-10 h-10 rounded-full hover:bg-gold transition flex items-center justify-center text-xl">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="card-hover bg-cream rounded-2xl overflow-hidden shadow-md">
+                    <div class="h-64 bg-gradient-to-br from-warm-cream to-cream flex items-center justify-center">
+                        <span class="text-8xl">🧁</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-semibold text-chocolate mb-2">Velvet Cupcake</h3>
+                        <p class="text-chocolate/60 text-sm mb-4">Rich chocolate with cream cheese frosting</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-display font-bold text-chocolate">$5.00</span>
+                            <button class="bg-chocolate text-white w-10 h-10 rounded-full hover:bg-gold transition flex items-center justify-center text-xl">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="card-hover bg-cream rounded-2xl overflow-hidden shadow-md">
+                    <div class="h-64 bg-gradient-to-br from-warm-cream to-cream flex items-center justify-center relative">
+                        <span class="text-8xl">🍰</span>
+                        <span class="absolute top-4 left-4 bg-rose-gold text-white text-xs px-3 py-1 rounded-full font-medium">New</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-semibold text-chocolate mb-2">Strawberry Tart</h3>
+                        <p class="text-chocolate/60 text-sm mb-4">Fresh berries on vanilla custard tart</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-display font-bold text-chocolate">$6.50</span>
+                            <button class="bg-chocolate text-white w-10 h-10 rounded-full hover:bg-gold transition flex items-center justify-center text-xl">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="card-hover bg-cream rounded-2xl overflow-hidden shadow-md">
+                    <div class="h-64 bg-gradient-to-br from-warm-cream to-cream flex items-center justify-center">
+                        <span class="text-8xl">🥧</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-semibold text-chocolate mb-2">Apple Pie</h3>
+                        <p class="text-chocolate/60 text-sm mb-4">Warm spiced apples in flaky crust</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-display font-bold text-chocolate">$5.50</span>
+                            <button class="bg-chocolate text-white w-10 h-10 rounded-full hover:bg-gold transition flex items-center justify-center text-xl">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="card-hover bg-cream rounded-2xl overflow-hidden shadow-md">
+                    <div class="h-64 bg-gradient-to-br from-warm-cream to-cream flex items-center justify-center">
+                        <span class="text-8xl">🍩</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-semibold text-chocolate mb-2">Glazed Donut</h3>
+                        <p class="text-chocolate/60 text-sm mb-4">Soft and fluffy with sweet glaze</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-display font-bold text-chocolate">$3.50</span>
+                            <button class="bg-chocolate text-white w-10 h-10 rounded-full hover:bg-gold transition flex items-center justify-center text-xl">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="card-hover bg-cream rounded-2xl overflow-hidden shadow-md">
+                    <div class="h-64 bg-gradient-to-br from-warm-cream to-cream flex items-center justify-center relative">
+                        <span class="text-8xl">🎂</span>
+                        <span class="absolute top-4 left-4 bg-caramel text-white text-xs px-3 py-1 rounded-full font-medium">Premium</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-semibold text-chocolate mb-2">Cheesecake</h3>
+                        <p class="text-chocolate/60 text-sm mb-4">Creamy New York style with berry compote</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-display font-bold text-chocolate">$7.00</span>
+                            <button class="bg-chocolate text-white w-10 h-10 rounded-full hover:bg-gold transition flex items-center justify-center text-xl">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-gold font-semibold uppercase tracking-widest text-sm">Our Story</span>
+                    <h2 class="font-display text-4xl font-bold text-chocolate mt-2 mb-6">Baking Dreams Since 2010</h2>
+                    <p class="text-chocolate/70 text-lg mb-6">
+                        Founded by a family passionate about pastries, Delicious Pastry brings the authentic taste of Paris to your neighborhood. Every recipe is a cherished family secret, passed down through generations.
+                    </p>
+                    <p class="text-chocolate/70 text-lg mb-8">
+                        We believe that every day deserves a little sweetness. That's why we use only the finest ingredients—real butter, fresh cream, and locally sourced fruits.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="text-center">
+                            <div class="font-display text-4xl font-bold text-gold">15+</div>
+                            <div class="text-chocolate/60 text-sm">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-display text-4xl font-bold text-gold">50K+</div>
+                            <div class="text-chocolate/60 text-sm">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-display text-4xl font-bold text-gold">100+</div>
+                            <div class="text-chocolate/60 text-sm">Recipes</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-caramel/30 to-rose-gold/30 rounded-3xl p-8">
+                        <div class="text-9xl text-center">🧁</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-chocolate text-warm-cream py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-3xl">🧁</span>
+                        <span class="font-display text-2xl font-bold">Delicious</span>
+                    </div>
+                    <p class="text-caramel text-sm">
+                        Artisan French pastries made with love. Bringing Parisian elegance to your doorstep.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-caramel text-sm">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#menu" class="hover:text-white transition">Menu</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-caramel text-sm">
+                        <li>📍 123 Pastry Lane, Sweet City</li>
+                        <li>📞 (555) 123-4567</li>
+                        <li>✉️ hello@deliciouspastry.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-caramel text-sm">
+                        <li>Mon - Fri: 7am - 7pm</li>
+                        <li>Sat - Sun: 8am - 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-caramel/20 mt-12 pt-8 text-center text-caramel text-sm">
+                <p>© 2026 Delicious Pastry. All rights reserved. Crafted with 🧁 by botchok</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
